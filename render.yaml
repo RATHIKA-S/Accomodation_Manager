@@ -1,0 +1,38 @@
+# Import as a Render Blueprint from a private Git repository.
+databases:
+  - name: staywell-db
+    plan: free
+    databaseName: staywell
+    user: staywell
+    ipAllowList: []
+services:
+  - type: web
+    name: staywell
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/state
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: MANAGER_PASSWORD
+        generateValue: true
+      - key: DEMO_PASSWORD
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: staywell-db
+          property: host
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: staywell-db
+          property: password
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: staywell-db
+          property: user
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: staywell-db
+          property: database

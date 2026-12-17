@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: staywell
+      POSTGRES_USER: staywell
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python run.py --docker}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U staywell -d staywell"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${STAYWELL_PORT:-8740}:8740"
+    env_file: .env
+    environment:
+      DB_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8740/')"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
+volumes:
+  pgdata:
