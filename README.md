@@ -2,6 +2,10 @@
 
 Staywell is a housing operations app for admins, accommodation managers and employee residents. It uses Django 5.2, a same-origin REST API, a responsive HTML/CSS/JavaScript client and a relational database. The default launcher uses SQLite. Docker Compose uses PostgreSQL 18. All three decision-support features work locally with explicit rules.
 
+## 🌐 Live Demo
+
+**[Launch Staywell Application](https://staywell-j888.onrender.com)**
+
 ## Start on Windows 11
 
 Extract the ZIP into a writable folder. Open that folder in PowerShell. Check that `dir` shows `run.py`. Choose **one** mode. Both prefer port 8740 and keep separate databases. Both need internet for the first dependency download.
